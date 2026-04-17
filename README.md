@@ -42,8 +42,8 @@ Stream answer back to user
 
 | Purpose    | Model                          |
 |------------|-------------------------------|
-| Embeddings | `text-embedding-004` (768-dim) |
-| LLM        | `gemini-1.5-flash`             |
+| Embeddings | `BAAI/bge-base-en` (768-dim) |
+| LLM        | `gemini-2.0-flash`             |
 
 ---
 
