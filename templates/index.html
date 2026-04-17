@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PDF Chatbot</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">📄</span>
+      <span class="logo-text">PDF<strong>Chat</strong></span>
+    </div>
+
+    <div class="upload-area" id="uploadArea">
+      <input type="file" id="fileInput" accept=".pdf" hidden />
+      <div class="upload-content" id="uploadContent">
+        <div class="upload-icon">⬆️</div>
+        <p class="upload-title">Upload your PDF</p>
+        <p class="upload-hint">Drag & drop or click to browse</p>
+        <button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+          Choose File
+        </button>
+      </div>
+      <div class="upload-progress" id="uploadProgress" style="display:none">
+        <div class="spinner"></div>
+        <p id="uploadStatusText">Processing PDF…</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-info" id="docInfo" style="display:none">
+      <div class="doc-badge">
+        <span class="doc-icon">✅</span>
+        <div>
+          <p class="doc-name" id="docName"></p>
+          <p class="doc-meta" id="docMeta"></p>
+        </div>
+      </div>
+      <button class="btn-clear" onclick="clearSession()">Change PDF</button>
+    </div>
+
+    <div class="sidebar-footer">
+      <p>Powered by <strong>Gemini Flash</strong> + <strong>Pinecone</strong></p>
+    </div>
+  </aside>
+
+  <!-- ── Main Chat ── -->
+  <main class="chat-main">
+    <div class="chat-header">
+      <h1 id="chatTitle">Ask anything about your PDF</h1>
+      <span class="status-dot" id="statusDot" title="Not ready"></span>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">💬</div>
+        <p>Upload a PDF on the left to get started.</p>
+        <p class="empty-sub">I'll answer questions based on its content.</p>
+      </div>
+    </div>
+
+    <div class="chat-input-wrap">
+      <div class="chat-input-box">
+        <textarea
+          id="questionInput"
+          placeholder="Ask a question about your PDF…"
+          rows="1"
+          disabled
+          onkeydown="handleKey(event)"
+        ></textarea>
+        <button class="btn-send" id="sendBtn" onclick="sendQuestion()" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
